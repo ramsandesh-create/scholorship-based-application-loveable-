@@ -10,33 +10,141 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApplicationsRouteImport } from './routes/applications'
+import { Route as DiscoverRouteImport } from './routes/discover'
+import { Route as DocumentsRouteImport } from './routes/documents'
+import { Route as EligibilityRouteImport } from './routes/eligibility'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as SubmitRouteImport } from './routes/submit'
+import { Route as TranslatorRouteImport } from './routes/translator'
+import { Route as WriterRouteImport } from './routes/writer'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApplicationsRoute = ApplicationsRouteImport.update({
+  id: '/applications',
+  path: '/applications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DiscoverRoute = DiscoverRouteImport.update({
+  id: '/discover',
+  path: '/discover',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocumentsRoute = DocumentsRouteImport.update({
+  id: '/documents',
+  path: '/documents',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EligibilityRoute = EligibilityRouteImport.update({
+  id: '/eligibility',
+  path: '/eligibility',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SubmitRoute = SubmitRouteImport.update({
+  id: '/submit',
+  path: '/submit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TranslatorRoute = TranslatorRouteImport.update({
+  id: '/translator',
+  path: '/translator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WriterRoute = WriterRouteImport.update({
+  id: '/writer',
+  path: '/writer',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/applications': typeof ApplicationsRoute
+  '/discover': typeof DiscoverRoute
+  '/documents': typeof DocumentsRoute
+  '/eligibility': typeof EligibilityRoute
+  '/profile': typeof ProfileRoute
+  '/submit': typeof SubmitRoute
+  '/translator': typeof TranslatorRoute
+  '/writer': typeof WriterRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/applications': typeof ApplicationsRoute
+  '/discover': typeof DiscoverRoute
+  '/documents': typeof DocumentsRoute
+  '/eligibility': typeof EligibilityRoute
+  '/profile': typeof ProfileRoute
+  '/submit': typeof SubmitRoute
+  '/translator': typeof TranslatorRoute
+  '/writer': typeof WriterRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/applications': typeof ApplicationsRoute
+  '/discover': typeof DiscoverRoute
+  '/documents': typeof DocumentsRoute
+  '/eligibility': typeof EligibilityRoute
+  '/profile': typeof ProfileRoute
+  '/submit': typeof SubmitRoute
+  '/translator': typeof TranslatorRoute
+  '/writer': typeof WriterRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/applications'
+    | '/discover'
+    | '/documents'
+    | '/eligibility'
+    | '/profile'
+    | '/submit'
+    | '/translator'
+    | '/writer'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/applications'
+    | '/discover'
+    | '/documents'
+    | '/eligibility'
+    | '/profile'
+    | '/submit'
+    | '/translator'
+    | '/writer'
+  id:
+    | '__root__'
+    | '/'
+    | '/applications'
+    | '/discover'
+    | '/documents'
+    | '/eligibility'
+    | '/profile'
+    | '/submit'
+    | '/translator'
+    | '/writer'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ApplicationsRoute: typeof ApplicationsRoute
+  DiscoverRoute: typeof DiscoverRoute
+  DocumentsRoute: typeof DocumentsRoute
+  EligibilityRoute: typeof EligibilityRoute
+  ProfileRoute: typeof ProfileRoute
+  SubmitRoute: typeof SubmitRoute
+  TranslatorRoute: typeof TranslatorRoute
+  WriterRoute: typeof WriterRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +156,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/applications': {
+      id: '/applications'
+      path: '/applications'
+      fullPath: '/applications'
+      preLoaderRoute: typeof ApplicationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/discover': {
+      id: '/discover'
+      path: '/discover'
+      fullPath: '/discover'
+      preLoaderRoute: typeof DiscoverRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/documents': {
+      id: '/documents'
+      path: '/documents'
+      fullPath: '/documents'
+      preLoaderRoute: typeof DocumentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/eligibility': {
+      id: '/eligibility'
+      path: '/eligibility'
+      fullPath: '/eligibility'
+      preLoaderRoute: typeof EligibilityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/submit': {
+      id: '/submit'
+      path: '/submit'
+      fullPath: '/submit'
+      preLoaderRoute: typeof SubmitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/translator': {
+      id: '/translator'
+      path: '/translator'
+      fullPath: '/translator'
+      preLoaderRoute: typeof TranslatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/writer': {
+      id: '/writer'
+      path: '/writer'
+      fullPath: '/writer'
+      preLoaderRoute: typeof WriterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ApplicationsRoute: ApplicationsRoute,
+  DiscoverRoute: DiscoverRoute,
+  DocumentsRoute: DocumentsRoute,
+  EligibilityRoute: EligibilityRoute,
+  ProfileRoute: ProfileRoute,
+  SubmitRoute: SubmitRoute,
+  TranslatorRoute: TranslatorRoute,
+  WriterRoute: WriterRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
