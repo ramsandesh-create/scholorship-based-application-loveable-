@@ -1,3 +1,6 @@
+for live preview press the link
+https://id-preview--5c1bda7f-50b7-4760-8b2e-3b041300a6cc.lovable.app/discover?__lovable_receipt=mat_46z9ghp49d9hgvxpcxynbv3gvp
+
 
 ## Development
 
